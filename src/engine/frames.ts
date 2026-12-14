@@ -1,0 +1,3 @@
+export const frames=new Map<number,HTMLImageElement>();
+export async function loadFrames(progress:(n:number)=>void){const size=innerWidth<820?'sm':'lg';const order=[...new Set([0,45,90,140,165,180,189,...[8,4,2,1].flatMap(s=>Array.from({length:Math.ceil(190/s)},(_,i)=>i*s))])];for(let i=0;i<order.length;i+=12){await Promise.all(order.slice(i,i+12).map(async n=>{const img=new Image();img.src=`${import.meta.env.BASE_URL}frames/${size}/f${String(n).padStart(3,'0')}.webp`;try{await img.decode();frames.set(n,img)}catch{}}));progress(frames.size/190);}}
+export function nearest(n:number){return frames.get(n)??[...frames.entries()].sort((a,b)=>Math.abs(a[0]-n)-Math.abs(b[0]-n))[0]?.[1]}
